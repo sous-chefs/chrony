@@ -28,6 +28,8 @@ property :driftfile, String, default: lazy {
   platform_family?('rhel', 'fedora', 'amazon') ? '/var/lib/chrony/drift' : '/var/lib/chrony/chrony.drift'
 }
 property :log_dir, String, default: '/var/log/chrony'
+property :config_group, String, regex: /\A[^:\s]+\z/
+property :config_mode, String, regex: /\A0[0-7]{3}\z/
 property :extra_config, Array, default: []
 
 action :create do
@@ -45,8 +47,8 @@ action :create do
     source 'chrony.conf.erb'
     cookbook 'chrony'
     owner 'root'
-    group chrony_conf_group
-    mode chrony_conf_mode
+    group(new_resource.config_group || chrony_conf_group)
+    mode(new_resource.config_mode || chrony_conf_mode)
     variables(
       servers: new_resource.servers,
       pools: new_resource.pools,

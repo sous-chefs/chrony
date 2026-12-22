@@ -13,6 +13,11 @@ chrony_service = if os.redhat? || os.name == 'fedora'
 chrony_conf_group = (os.redhat? && os.release.to_i >= 10) || os.name == 'amazon' ? 'chrony' : 'root'
 chrony_conf_mode = (os.redhat? && os.release.to_i >= 10) || os.name == 'amazon' ? '0640' : '0600'
 
+if os.debian?
+  chrony_conf_group = '_chrony'
+  chrony_conf_mode = '0640'
+end
+
 control 'chrony-server-01' do
   impact 1.0
   title 'chrony package is installed'
