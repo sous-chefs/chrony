@@ -81,6 +81,21 @@ describe 'chrony_config' do
       end
     end
 
+    context 'with explicit config permissions' do
+      it 'overrides both defaults on AlmaLinux 10' do
+        chef_run = ChefSpec::SoloRunner.new(
+          platform: 'almalinux', version: '10', step_into: ['chrony_config']
+        ).converge_block do
+          chrony_config 'custom' do
+            config_group 'root'
+            config_mode '0600'
+          end
+        end
+
+        expect(chef_run).to create_template('/etc/chrony.conf').with(owner: 'root', group: 'root', mode: '0600')
+      end
+    end
+
     context 'with server configuration (allow directives)' do
       cached(:chef_run) do
         ChefSpec::SoloRunner.new(

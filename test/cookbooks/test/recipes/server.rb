@@ -33,4 +33,8 @@ end
 
 chrony_config 'server' do
   allow ['10.0.0.0/8']
+  if platform_family?('debian')
+    config_group '_chrony'
+    config_mode '0640'
+  end
 end
