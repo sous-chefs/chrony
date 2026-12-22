@@ -2,6 +2,13 @@
 
 This file is used to list changes made in each version of the chrony cookbook.
 
+## [2.1.0](https://github.com/sous-chefs/chrony/compare/v2.0.0...v2.1.0) (2026-12-22)
+
+
+### Features
+
+* configure the chrony configuration file group and permissions ([#181](https://github.com/sous-chefs/chrony/issues/181)) ([b30b1a1](https://github.com/sous-chefs/chrony/commit/b30b1a186478e3f0b72e31614e6fdfecc6cf070c))
+
 ## [2.0.0](https://github.com/sous-chefs/chrony/compare/v1.2.7...v2.0.0) (2026-03-25)
 
 
