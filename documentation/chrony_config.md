@@ -34,6 +34,11 @@ to the structured properties. Check the local chrony version for supported log c
 | `makestep` | Threshold in seconds and update count, default `1.0 3`. Use false to disable clock steps. |
 | `rtcsync` | Enable kernel RTC synchronisation by default. Set false to omit it. |
 | `minsources` | Minimum number of selectable time sources. |
+| `maxjitter` | Reject sources with jitter above this many seconds. |
+| `reselectdist` | Extra distance in seconds applied to competing sources to limit switching. |
+| `stratumweight` | Distance in seconds per stratum level. Zero ignores stratum when ranking sources. |
+| `combinelimit` | Limit the relative distance of sources combined with the selected source. Zero disables combining. |
+| `corrtimeratio` | Positive ratio of correction time to the polling interval. |
 | `maxdistance` | Maximum root distance in seconds. |
 | `maxupdateskew` | Maximum frequency estimation error in parts per million. |
 | `port` | NTP listening port. Zero disables listening. |
