@@ -2,6 +2,14 @@
 
 This file is used to list changes made in each version of the chrony cookbook.
 
+## [2.2.0](https://github.com/sous-chefs/chrony/compare/v2.1.0...v2.2.0) (2026-12-23)
+
+
+### Features
+
+* configure peers, clock discipline, listening ports and logging ([#183](https://github.com/sous-chefs/chrony/issues/183)) ([f03a1de](https://github.com/sous-chefs/chrony/commit/f03a1de3d8f97726b645ab579f47ceca227d5884))
+* tune clock correction and source selection ([#185](https://github.com/sous-chefs/chrony/issues/185)) ([30c45a7](https://github.com/sous-chefs/chrony/commit/30c45a7366110d03e2336ce6d9095619e6b57255))
+
 ## [2.1.0](https://github.com/sous-chefs/chrony/compare/v2.0.0...v2.1.0) (2026-12-22)
 
 
