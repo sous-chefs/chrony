@@ -46,6 +46,11 @@ control 'chrony-client-03' do
     its('mode') { should cmp chrony_conf_mode }
     its('content') { should match(/^server pool\.ntp\.org iburst/) }
     its('content') { should match(/^driftfile /) }
+    its('content') { should match(/^maxjitter 0\.5$/) }
+    its('content') { should match(/^reselectdist 0\.01$/) }
+    its('content') { should match(/^stratumweight 0$/) }
+    its('content') { should match(/^combinelimit 2$/) }
+    its('content') { should match(/^corrtimeratio 4$/) }
     its('content') { should match(/^minsources 1$/) }
     its('content') { should match(/^log measurements statistics tracking$/) }
     its('content') { should_not match(/^allow/) }

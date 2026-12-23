@@ -13,6 +13,11 @@ describe 'chrony tuning' do
         peers 'peer.example.org' => 'iburst'
         makestep '0.25 -1'
         rtcsync false
+        maxjitter 0.5
+        reselectdist 0.01
+        stratumweight 0
+        combinelimit 2
+        corrtimeratio 4
         minsources 3
         maxdistance 2.5
         port 0
@@ -25,6 +30,7 @@ describe 'chrony tuning' do
 
     it 'renders selected settings once and suppresses disabled defaults' do
       ['peer peer.example.org iburst', 'makestep 0.25 -1', 'minsources 3', 'maxdistance 2.5',
+       'maxjitter 0.5', 'reselectdist 0.01', 'stratumweight 0', 'combinelimit 2', 'corrtimeratio 4',
        'port 0', 'cmdport 323', 'bindaddress 192.0.2.1', 'log tracking statistics', 'maxupdateskew 100'].each do |line|
         is_expected.to render_file(config).with_content(/^#{Regexp.escape(line)}$/)
       end
@@ -37,8 +43,10 @@ describe 'chrony tuning' do
     it 'keeps existing clock controls and rejects invalid options' do
       is_expected.to render_file(config).with_content(/^makestep 1\.0 3$/)
       is_expected.to render_file(config).with_content(/^rtcsync$/)
+      is_expected.not_to render_file(config).with_content(/^(maxjitter|reselectdist|stratumweight|combinelimit|corrtimeratio) /)
       resource = chef_run.find_resource(:chrony_config, 'default')
       { port: -1, cmdport: 65536, minsources: 0, maxdistance: -1, maxupdateskew: 0,
+        maxjitter: Float::NAN, reselectdist: -1, stratumweight: Float::INFINITY, combinelimit: -1, corrtimeratio: 0,
         makestep: 'oops', log_types: ['invalid'], bindaddress: 'invalid' }.each do |key, value|
         expect { resource.public_send(key, value) }.to raise_error(Chef::Exceptions::ValidationFailed)
       end

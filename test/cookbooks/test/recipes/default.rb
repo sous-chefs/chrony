@@ -33,5 +33,10 @@ end
 
 chrony_config 'default' do
   log_types %w(measurements statistics tracking)
+  maxjitter 0.5
+  reselectdist 0.01
+  stratumweight 0
+  combinelimit 2
+  corrtimeratio 4
   minsources 1
 end
