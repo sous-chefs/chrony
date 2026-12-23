@@ -17,9 +17,29 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
+require 'ipaddr'
+
 unified_mode true
 provides :chrony_config
 
+property :peers, Hash, default: {}
+property :makestep, [String, false], default: '1.0 3',
+                                     callbacks: { 'must be a threshold and update limit or false' => proc { |v| v == false || v.match?(/\A\d+(?:\.\d+)? -?\d+\z/) } }
+property :rtcsync, [true, false], default: true
+property :minsources, Integer, callbacks: { 'must be positive' => :positive?.to_proc }
+property :maxdistance, [Integer, Float], callbacks: { 'must be positive' => proc { |v| v.finite? && v.positive? } }
+property :maxupdateskew, [Integer, Float], callbacks: { 'must be positive' => proc { |v| v.finite? && v.positive? } }
+property :port, Integer, callbacks: { 'must be a port or zero' => proc { |v| (0..65_535).cover?(v) } }
+property :cmdport, Integer, callbacks: { 'must be a port or zero' => proc { |v| (0..65_535).cover?(v) } }
+property :bindaddress, String, callbacks: {
+  'must be an IP address' => proc do |address|
+    next false if address.include?('/')
+    IPAddr.new(address)
+  rescue IPAddr::InvalidAddressError
+    false
+  end,
+}
+property :log_types, Array, default: [], callbacks: { 'must contain supported log categories' => proc { |v| (v - %w(measurements statistics tracking rtc refclocks tempcomp selection)).empty? } }
 property :servers, Hash, default: { 'pool.ntp.org' => 'iburst' }
 property :pools, Hash, default: {}
 property :allow, Array, default: []
@@ -50,6 +70,11 @@ action :create do
     group(new_resource.config_group || chrony_conf_group)
     mode(new_resource.config_mode || chrony_conf_mode)
     variables(
+      peers: new_resource.peers,
+      makestep: new_resource.makestep,
+      rtcsync: new_resource.rtcsync,
+      log_types: new_resource.log_types,
+      tuning: %i(minsources maxdistance maxupdateskew port cmdport bindaddress).to_h { |key| [key, new_resource.public_send(key)] }.compact,
       servers: new_resource.servers,
       pools: new_resource.pools,
       allow: new_resource.allow,

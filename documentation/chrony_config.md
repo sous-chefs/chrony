@@ -23,6 +23,24 @@ The `chrony_config` resource manages the chrony package, service, and configurat
 | `config_mode` | String | platform-specific | Configuration file permissions as a four-digit octal string, such as `'0600'`. |
 | `extra_config` | Array | `[]` | Raw configuration lines appended to the generated chrony configuration file. |
 
+## Source and clock controls
+
+Use each setting in one place. Remove matching entries from `extra_config` when switching
+to the structured properties. Check the local chrony version for supported log categories.
+
+| Property | Behaviour |
+| --- | --- |
+| `peers` | Map peer names to option strings for symmetric associations. |
+| `makestep` | Threshold in seconds and update count, default `1.0 3`. Use false to disable clock steps. |
+| `rtcsync` | Enable kernel RTC synchronisation by default. Set false to omit it. |
+| `minsources` | Minimum number of selectable time sources. |
+| `maxdistance` | Maximum root distance in seconds. |
+| `maxupdateskew` | Maximum frequency estimation error in parts per million. |
+| `port` | NTP listening port. Zero disables listening. |
+| `cmdport` | Command listening port. Zero disables the UDP command socket. |
+| `bindaddress` | IP address for NTP listening. |
+| `log_types` | Array of log categories such as tracking and statistics. |
+
 ## Examples
 
 ### Basic usage

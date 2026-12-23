@@ -24,9 +24,18 @@ deny <%= deny %>
 <%= config %>
 <% end -%>
 
-# Allow the system clock to be stepped in the first three updates
-# if its offset is larger than 1 second.
-makestep 1.0 3
-
-# Enable kernel synchronization of the real-time clock (RTC).
+<% @peers.each do |peer, options| -%>
+peer <%= peer %> <%= options %>
+<% end -%>
+<% @tuning.each do |key, value| -%>
+<%= key %> <%= value %>
+<% end -%>
+<% unless @log_types.empty? -%>
+log <%= @log_types.uniq.join(' ') %>
+<% end -%>
+<% if @makestep -%>
+makestep <%= @makestep %>
+<% end -%>
+<% if @rtcsync -%>
 rtcsync
+<% end -%>
