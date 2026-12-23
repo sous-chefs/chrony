@@ -46,6 +46,7 @@ control 'chrony-client-03' do
     its('mode') { should cmp chrony_conf_mode }
     its('content') { should match(/^server pool\.ntp\.org iburst/) }
     its('content') { should match(/^driftfile /) }
+    its('content') { should match(/^minsources 1$/) }
     its('content') { should match(/^log measurements statistics tracking$/) }
     its('content') { should_not match(/^allow/) }
   end

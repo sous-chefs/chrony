@@ -32,5 +32,6 @@ if platform_family?('rhel') && node['platform_version'].to_i >= 10
 end
 
 chrony_config 'default' do
-  extra_config ['log measurements statistics tracking']
+  log_types %w(measurements statistics tracking)
+  minsources 1
 end
